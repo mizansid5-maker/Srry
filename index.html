@@ -1,0 +1,804 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Maafi, Ilma</title>
+<meta name="claude:search" content="Ek animated apology page, Roman Hindi mein, pink aur black theme ke saath. Ek chhota cartoon khargosh jo maafi ka board pakadta hai aur jawab ke hisaab se mood badalta hai, aur ek ghonghe wala cartoon jo dheere chalta hai. Girti hui pankhudiyan, tap par dil aur chamak, ek chitthi jo khulti hai, ek phool jo khilta hai, palatne wale cards, taaron se bana dil aur ek scratch card. Aakhir mein padhne wala apna jawab khud chun sakta hai. Mobile par achhe se chalta hai.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column of scenes over a drifting petal sky; pink glow is the only light, black is the room. */
+:root {
+  --bg: #0a0508;
+  --bg2: #150a11;
+  --surface: #1c0d16;
+  --fg: #fdeef5;
+  --muted: #cfa7ba;
+  --pink: #ff4f93;
+  --pink2: #ffa3c7;
+  --line: #3b1a2c;
+  --display: "Bodoni Moda", "Didot", Georgia, serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+.orb { position: fixed; border-radius: 50%; filter: blur(70px); z-index: 0; pointer-events: none; opacity: .55; }
+.o1 { width: 60vmax; height: 60vmax; left: -25vmax; top: -20vmax; background: radial-gradient(circle, #ff4f93 0%, transparent 65%); opacity: .28; animation: drift1 26s ease-in-out infinite alternate; }
+.o2 { width: 55vmax; height: 55vmax; right: -25vmax; bottom: -22vmax; background: radial-gradient(circle, #c2185b 0%, transparent 65%); opacity: .3; animation: drift2 32s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(14vmax, 18vmax) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-16vmax, -12vmax) scale(1.2); } }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.bar { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 3px; z-index: 20; background: linear-gradient(90deg, var(--pink2), var(--pink)); transform-origin: left; transform: scaleX(0); box-shadow: 0 0 12px var(--pink); }
+main { position: relative; z-index: 1; max-width: 40rem; margin: 0 auto; }
+section { padding-block: 4.5rem 1rem; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.5rem, 10vw, 4.5rem); line-height: 1.06; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.15; margin-bottom: 1.25rem; }
+em { font-style: italic; }
+.grad { background: linear-gradient(95deg, var(--pink2), var(--pink) 60%, #ff2f7a); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+p { margin: 0 0 1.15rem; max-width: 36rem; }
+.eyebrow { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--pink2); margin: 0 0 1.25rem; }
+.hint { color: var(--muted); font-size: .92rem; margin-bottom: 1.5rem; }
+
+/* Hero */
+.hero { min-height: 88vh; min-height: 88svh; display: flex; flex-direction: column; justify-content: center; padding-block: 4rem 3rem; }
+.heart-btn { all: unset; cursor: pointer; width: 4.25rem; height: 4rem; display: block; margin-bottom: 1.75rem; border-radius: 1rem; }
+.heart-btn:focus-visible { outline: 2px solid var(--pink2); outline-offset: 6px; }
+.heart-btn svg { width: 100%; height: 100%; filter: drop-shadow(0 0 16px rgba(255,79,147,.8)); animation: beat 1.5s ease-in-out infinite; transform-origin: center; }
+@keyframes beat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.18); } 28% { transform: scale(1); } 42% { transform: scale(1.1); } 60% { transform: scale(1); } }
+.lead { color: var(--muted); font-size: 1.15rem; margin-top: 1.6rem; min-height: 5.2em; }
+.lead .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--pink); margin-left: 2px; vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.cue { margin-top: 1.5rem; color: var(--muted); font-size: .85rem; display: flex; align-items: center; gap: .75rem; }
+.cue span { width: 1px; height: 2.5rem; background: linear-gradient(var(--pink), transparent); animation: drip 2.4s ease-in-out infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Flip cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.card { all: unset; box-sizing: border-box; cursor: pointer; display: block; height: 12.5rem; perspective: 900px; border-radius: 1rem; }
+.card:focus-visible { outline: 2px solid var(--pink2); outline-offset: 4px; }
+.card .in2 { position: relative; display: block; width: 100%; height: 100%; transition: transform .8s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+.card[aria-pressed="true"] .in2 { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 1.25rem; border-radius: 1rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--line); }
+.front { background: linear-gradient(160deg, #26101b, var(--surface)); }
+.front b { font-family: var(--display); font-weight: 500; font-style: italic; font-size: 1.4rem; line-height: 1.2; }
+.front i { font-style: normal; margin-top: .9rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pink2); }
+.back { background: linear-gradient(160deg, #ff4f93, #b3125a); transform: rotateY(180deg); border-color: transparent; color: #fff; font-size: .98rem; line-height: 1.55; }
+
+/* Envelope */
+.env-wrap { display: grid; place-items: center; padding-top: 7.5rem; }
+.env { all: unset; cursor: pointer; position: relative; width: min(18rem, 86%); height: 11rem; display: block; border-radius: .4rem; }
+.env:focus-visible { outline: 2px solid var(--pink2); outline-offset: 8px; }
+.env .back-p { position: absolute; inset: 0; background: #8c0f46; border-radius: .4rem; box-shadow: 0 18px 50px rgba(255,79,147,.25); }
+.env .letter { position: absolute; left: 6%; right: 6%; bottom: 8%; height: 88%; background: #fff4f8; color: #2a0d1b; border-radius: .3rem; padding: .9rem 1rem; font-family: var(--display); font-style: italic; font-size: .98rem; line-height: 1.4; z-index: 1; transition: transform 1s cubic-bezier(.2,.8,.2,1), height 1s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+.env .pocket { position: absolute; inset: 0; z-index: 2; background: linear-gradient(135deg, #ff4f93, #d11a6b); border-radius: .4rem; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
+.env .flap { position: absolute; left: 0; right: 0; top: 0; height: 58%; z-index: 3; background: linear-gradient(180deg, #ff7fb1, #e32a79); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s ease .05s, z-index 0s .35s; }
+.env .seal { position: absolute; left: 50%; top: 46%; width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem; z-index: 4; transition: opacity .3s; filter: drop-shadow(0 0 8px rgba(255,255,255,.5)); animation: beat 1.8s ease-in-out infinite; }
+.env.open .flap { transform: rotateX(180deg); z-index: 0; }
+.env.open .seal { opacity: 0; }
+.env.open .letter { transform: translateY(-78%); height: 118%; transition-delay: .5s; }
+.env.open { margin-bottom: 7.5rem; }
+
+/* Bloom */
+.bloom-wrap { display: grid; place-items: center; gap: 1.25rem; margin-top: 1rem; }
+.bloom { width: min(15rem, 70%); height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(255,79,147,.45)); }
+.bloom .petal { transform-box: view-box; transform-origin: 100px 90px; transform: scale(.12); transition: transform 1s cubic-bezier(.3,1.3,.4,1); }
+.bloom[data-stage="1"] .petal { transform: scale(.5); }
+.bloom[data-stage="2"] .petal { transform: scale(.8); }
+.bloom[data-stage="3"] .petal { transform: scale(1); }
+.bloom .core { transform-box: view-box; transform-origin: 100px 90px; transition: transform 1s ease; }
+.bloom[data-stage="3"] .core { transform: scale(1.25); }
+.gift-msg { min-height: 3.3rem; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.3rem; color: var(--pink2); opacity: 0; transform: translateY(8px); transition: opacity .8s, transform .8s; }
+.gift-msg.on { opacity: 1; transform: none; }
+.btn { font: inherit; font-weight: 600; color: #fff; background: linear-gradient(120deg, #ff4f93, #d11a6b); border: 0; border-radius: 99px; padding: .85rem 1.7rem; min-height: 3rem; cursor: pointer; box-shadow: 0 8px 28px rgba(255,79,147,.35); transition: transform .25s, box-shadow .25s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(255,79,147,.5); }
+.btn:focus-visible { outline: 2px solid var(--pink2); outline-offset: 4px; }
+
+/* Answers */
+.choices { display: grid; gap: .75rem; margin: 1.5rem 0; }
+.choices button { font: inherit; font-weight: 500; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: .8rem; padding: .95rem 1.1rem; text-align: left; cursor: pointer; transition: border-color .25s, transform .25s, background .25s, box-shadow .25s; min-height: 3rem; }
+.choices button:hover { border-color: var(--pink); transform: translateY(-1px); }
+.choices button:focus-visible { outline: 2px solid var(--pink2); outline-offset: 3px; }
+.choices button[aria-pressed="true"] { border-color: var(--pink); background: #2a1020; box-shadow: 0 0 22px rgba(255,79,147,.25); }
+.reply { min-height: 7.5rem; padding: 1.25rem 1.35rem; border-left: 2px solid var(--pink); background: var(--surface); border-radius: 0 .8rem .8rem 0; }
+.reply p { margin: 0; font-family: var(--display); font-style: italic; font-size: 1.3rem; line-height: 1.5; }
+.reply.swap p { animation: rise .6s ease both; }
+
+.end { text-align: center; padding-block: 5rem 7rem; }
+.end p { margin-inline: auto; }
+.end .sign { font-family: var(--display); font-style: italic; font-size: 1.8rem; }
+.big-heart { width: 3rem; margin: 0 auto 1.5rem; display: block; filter: drop-shadow(0 0 18px var(--pink)); animation: beat 1.5s ease-in-out infinite; }
+
+.toast { position: fixed; left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); z-index: 30; background: #fff4f8; color: #2a0d1b; padding: .75rem 1.2rem; border-radius: 99px; font-weight: 500; font-size: .95rem; opacity: 0; pointer-events: none; transition: opacity .4s, transform .4s; max-width: 90vw; text-align: center; box-shadow: 0 10px 40px rgba(255,79,147,.5); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* Cartoon bunny: one drawing, mood chosen by data-mood (sorry, calm, wave, happy) */
+.bun-row { display: flex; align-items: center; gap: 1rem; margin-top: 1.75rem; }
+.bun { all: unset; display: block; width: 9rem; flex: none; cursor: pointer; border-radius: 1rem; }
+div.bun { cursor: default; }
+.bun:focus-visible { outline: 2px solid var(--pink2); outline-offset: 4px; }
+.bun svg { width: 100%; height: auto; overflow: visible; display: block; filter: drop-shadow(0 0 18px rgba(255,79,147,.35)); }
+.bun .whole { animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-5px); } }
+.bun.hop .whole { animation: hop .7s ease; }
+@keyframes hop { 30% { transform: translateY(-24px) rotate(-4deg); } 62% { transform: translateY(0) rotate(3deg); } }
+.bun .ear { transform-box: view-box; animation: ear 5s ease-in-out infinite; }
+.bun .ear-l { transform-origin: 78px 70px; }
+.bun .ear-r { transform-origin: 122px 70px; animation-delay: .35s; }
+@keyframes ear { 0%,84%,100% { transform: rotate(0); } 89% { transform: rotate(-9deg); } 94% { transform: rotate(6deg); } }
+.bun .eyes ellipse { transform-box: fill-box; transform-origin: center; animation: blinkE 4.6s infinite; }
+@keyframes blinkE { 0%,92%,100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.bun .eyes, .bun .eyes-happy, .bun .mouth-calm, .bun .mouth-sad, .bun .mouth-smile, .bun .tears, .bun .brows, .bun .sign, .bun .hearts { transition: opacity .3s; }
+.bun .eyes-happy, .bun .mouth-sad, .bun .mouth-smile, .bun .tears, .bun .brows, .bun .sign, .bun .hearts { opacity: 0; }
+.bun[data-mood="sorry"] .mouth-sad, .bun[data-mood="sorry"] .tears, .bun[data-mood="sorry"] .brows, .bun[data-mood="sorry"] .sign { opacity: 1; }
+.bun[data-mood="sorry"] .mouth-calm { opacity: 0; }
+.bun[data-mood="happy"] .eyes-happy, .bun[data-mood="happy"] .mouth-smile, .bun[data-mood="happy"] .hearts { opacity: 1; }
+.bun[data-mood="happy"] .eyes, .bun[data-mood="happy"] .mouth-calm { opacity: 0; }
+.bun .tear { transform-box: fill-box; animation: tear 2.4s ease-in infinite; }
+.bun .t2 { animation-delay: 1.1s; }
+@keyframes tear { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .95; } 100% { transform: translateY(26px); opacity: 0; } }
+.bun .hp { transform-box: fill-box; animation: floaty 2.6s ease-in infinite; }
+.bun .hp2 { animation-delay: 1.2s; }
+@keyframes floaty { 0% { transform: translateY(8px) scale(.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-22px) scale(1.1); opacity: 0; } }
+.bun .arm-r { transform-box: view-box; transform-origin: 144px 160px; }
+.bun[data-mood="wave"] .arm-r { animation: wave .55s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: rotate(-105deg); } to { transform: rotate(-150deg); } }
+.bubble { position: relative; margin: 0; padding: .85rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; font-family: var(--display); font-style: italic; font-size: 1.25rem; line-height: 1.4; min-width: 0; flex: 1; }
+.bubble::before { content: ""; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; margin-top: -6px; background: var(--surface); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg); }
+.bun-row .reply { flex: 1; min-width: 0; min-height: 8rem; }
+
+/* Pointer glow */
+.spot { position: fixed; left: 0; top: 0; width: 22rem; height: 22rem; margin: -11rem 0 0 -11rem; border-radius: 50%; background: radial-gradient(circle, rgba(255,79,147,.17), transparent 65%); pointer-events: none; z-index: 0; transform: translate3d(-60vw,-60vh,0); transition: transform .14s ease-out; will-change: transform; }
+
+/* Ribbon of sorrys */
+.ribbon { overflow: hidden; margin: 3.5rem 0 0; white-space: nowrap; border-block: 1px solid var(--line); padding: .8rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.ribbon .track { display: inline-flex; gap: 2.5rem; padding-right: 2.5rem; animation: slide 30s linear infinite; }
+.ribbon span { font-family: var(--display); font-style: italic; font-size: 1.7rem; line-height: 1.3; color: var(--pink2); }
+.ribbon span:nth-child(even) { color: var(--fg); opacity: .85; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Star heart */
+.sky-card { position: relative; border: 1px solid var(--line); border-radius: 1.2rem; background: radial-gradient(120% 90% at 50% 0%, #2a0f1f, #0f060b); overflow: hidden; }
+.sky-card svg { display: block; width: 100%; max-width: 26rem; margin: 0 auto; height: auto; }
+.star { cursor: pointer; outline: none; }
+.star .halo { fill: var(--pink); opacity: 0; transition: opacity .5s; }
+.star .core { fill: #ffd1e3; transition: fill .4s; }
+.star:not(.lit) .core { animation: twinkle 2.8s ease-in-out infinite; }
+.star.lit .halo { opacity: .6; }
+.star.lit .core { fill: #fff; }
+.star:focus-visible .core { stroke: var(--pink2); stroke-width: 2; }
+@keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+.dust-c { fill: #ffd1e3; animation: twinkle 3s ease-in-out infinite; }
+.link { stroke: var(--pink2); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s ease; filter: drop-shadow(0 0 4px var(--pink)); }
+.link.on { stroke-dashoffset: 0; }
+.heart-fill { fill: var(--pink); opacity: 0; transition: opacity 1.6s; }
+.sky-card.done .heart-fill { opacity: .25; }
+.sky-msg { margin: 0 auto; padding: 0 1.25rem 1rem; text-align: center; font-family: var(--display); font-style: italic; font-size: 1.25rem; line-height: 1.45; color: var(--pink2); opacity: 0; transform: translateY(6px); transition: opacity .9s, transform .9s; height: 0; overflow: hidden; }
+.sky-card.done .sky-msg { opacity: 1; transform: none; height: auto; }
+.sky-foot { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; padding: .75rem 1rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
+.sky-foot .btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+.mini { font: inherit; font-size: .85rem; font-weight: 500; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: .45rem .95rem; min-height: 2.5rem; cursor: pointer; transition: border-color .25s, color .25s; }
+.mini:hover { border-color: var(--pink); }
+.mini:focus-visible { outline: 2px solid var(--pink2); outline-offset: 3px; }
+.mini[aria-pressed="true"] { border-color: var(--pink); color: var(--pink2); }
+
+/* Scratch card */
+.scratch { position: relative; border-radius: 1.2rem; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(160deg, #2a0f1f, var(--surface)); min-height: 10rem; display: grid; place-items: center; padding: 1.75rem 1.5rem; text-align: center; }
+.scratch .secret { margin: 0 auto; font-family: var(--display); font-style: italic; font-size: 1.45rem; line-height: 1.4; }
+.scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; transition: opacity .9s; }
+.scratch.done canvas { opacity: 0; pointer-events: none; }
+
+/* Song player: appears only once an audio file has loaded, never plays by itself */
+.player { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 1.2rem; background: linear-gradient(160deg, #26101b, var(--surface)); }
+.play { all: unset; box-sizing: border-box; flex: none; width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: linear-gradient(130deg, #ff4f93, #d11a6b); box-shadow: 0 8px 26px rgba(255,79,147,.4); transition: transform .25s; }
+.play:hover { transform: scale(1.06); }
+.play:focus-visible { outline: 2px solid var(--pink2); outline-offset: 4px; }
+.play svg { width: 1.4rem; height: 1.4rem; fill: #fff; }
+.play .i-pause { display: none; }
+.play[aria-pressed="true"] .i-play { display: none; }
+.play[aria-pressed="true"] .i-pause { display: block; }
+.eq { display: flex; align-items: flex-end; gap: 3px; height: 1.6rem; flex: none; }
+.eq i { display: block; width: 4px; height: 30%; border-radius: 2px; background: var(--pink2); transition: height .3s; }
+.player.playing .eq i { animation: eqb .9s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: .15s; } .eq i:nth-child(3) { animation-delay: .3s; } .eq i:nth-child(4) { animation-delay: .1s; } .eq i:nth-child(5) { animation-delay: .25s; }
+@keyframes eqb { from { height: 25%; } to { height: 100%; } }
+.seekwrap { flex: 1; min-width: 10rem; display: grid; gap: .25rem; }
+.seekwrap input { width: 100%; accent-color: var(--pink); }
+.seekwrap span { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Cartoon snail: crosses slowly, because the time is hers */
+.snail-track { position: relative; height: 3.6rem; margin: 2rem 0 .75rem; overflow: hidden; border-bottom: 2px dashed var(--line); }
+.snail { position: absolute; bottom: 3px; left: -5rem; width: 4.5rem; height: auto; animation: crawl 34s linear infinite; filter: drop-shadow(0 0 10px rgba(255,79,147,.35)); }
+@keyframes crawl { from { left: -5rem; } to { left: 100%; } }
+.snail .sn { transform-box: fill-box; transform-origin: bottom; animation: slimy 1.4s ease-in-out infinite; }
+@keyframes slimy { 50% { transform: scale(1.05, .95); } }
+
+.in { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.d1 { animation-delay: .15s; } .d2 { animation-delay: .4s; } .d3 { animation-delay: .65s; } .d4 { animation-delay: .9s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.js .later { opacity: 0; transform: translateY(22px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .later.seen { opacity: 1; transform: none; }
+@media (max-width: 480px) {
+  section { padding-block: 3.5rem 1rem; }
+  .hero { padding-block: 3rem 2rem; }
+  .bun { width: 7.25rem; }
+  .bun-row { gap: .75rem; }
+  .bubble { font-size: 1.1rem; padding: .7rem .9rem; }
+  .reply { padding: 1rem; }
+  .reply p { font-size: 1.15rem; }
+  .ribbon span { font-size: 1.4rem; }
+  .scratch { padding: 1.5rem 1.1rem; }
+  .scratch .secret { font-size: 1.25rem; }
+  .card { height: 10rem; }
+  .sky-msg { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .in, .reply.swap p, .heart-btn svg, .big-heart, .cue span, .orb, .seal, .lead .caret, .bun .whole, .bun .ear, .bun .eyes ellipse, .bun .tear, .bun .hp, .bun[data-mood="wave"] .arm-r, .snail, .snail .sn { animation: none; }
+  .snail { left: 1rem; }
+  .bun[data-mood="wave"] .arm-r { transform: rotate(-125deg); }
+  .bun .hp, .bun .tear { opacity: 1; }
+  .ribbon .track, .star:not(.lit) .core, .dust-c, .player.playing .eq i { animation: none; }
+  .link, .heart-fill, .sky-msg, .scratch canvas { transition: none; }
+  .js .later { opacity: 1; transform: none; transition: none; }
+  .card .in2, .env .letter, .env .flap, .bloom .petal, .bloom .core { transition: none; }
+}
+</style>
+
+<div class="orb o1" aria-hidden="true"></div>
+<div class="orb o2" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="bar" id="bar" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<main>
+  <header class="hero">
+    <button class="heart-btn in" id="egg" type="button" aria-label="Dil">
+      <svg viewBox="0 0 32 29" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa3c7"/><stop offset="1" stop-color="#ff2f7a"/></linearGradient></defs><path fill="url(#hg)" d="M16 28C16 28 2 19 2 9.5A7 7 0 0 1 16 7a7 7 0 0 1 14 2.5C30 19 16 28 16 28Z"/></svg>
+    </button>
+    <p class="eyebrow in d1">Sirf tumhare liye</p>
+    <h1 class="in d2">Ilma, mujhe sachchi <em class="grad">maafi</em> maangni hai.</h1>
+    <p class="lead in d3" id="lead" data-text="Koi bahana nahi, koi dalil nahi. Bas dil se maafi, aur tumhe jitna time chahiye, utna.">Koi bahana nahi, koi dalil nahi. Bas dil se maafi, aur tumhe jitna time chahiye, utna.</p>
+    <div class="bun-row in d4">
+      <button class="bun" id="heroBun" type="button" data-mood="sorry" aria-label="Chhota khargosh. Tap karo to wo kuch kehta hai."></button>
+      <p class="bubble" id="heroBubble" aria-live="polite">Sorry, Ilma.</p>
+    </div>
+    <div class="cue in d4"><span></span> neeche padhna ya na padhna, tumhari marzi</div>
+  </header>
+
+  <section class="later">
+    <p class="eyebrow">Jo hua</p>
+    <h2>Wo nahi hona <em class="grad">chahiye</em> tha.</h2>
+    <p>Meri niyat tumhe hurt karne ki nahi thi, ye sach hai. Par niyat se asar nahi badalta. Tumhe takleef hui, aur isiliye main yahan likh raha hoon.</p>
+    <p>Maine pehle kiya, sochna baad mein. Mujhe pehle sochna chahiye tha.</p>
+  </section>
+
+  <section class="later">
+    <p class="eyebrow">Jo main maanta hoon</p>
+    <h2>Teen baatein, bina <em class="grad">agar-magar</em> ke.</h2>
+    <p class="hint">Har card par tap karke palat ke dekho.</p>
+    <div class="cards">
+      <button class="card" type="button" aria-pressed="false"><span class="in2">
+        <span class="face front"><b>Galti meri thi.</b><i>Palto</i></span>
+        <span class="face back">Isme koi agar-magar nahi. Main ise kisi aur par ya halaat par nahi daalta.</span>
+      </span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="in2">
+        <span class="face front"><b>Tumhara gussa jayaz hai.</b><i>Palto</i></span>
+        <span class="face back">Tum naraz ho, aur tumhe poora haq hai. Mujhse zyada tumhe hurt hua, ye main samajhta hoon.</span>
+      </span></button>
+      <button class="card" type="button" aria-pressed="false"><span class="in2">
+        <span class="face front"><b>Doori tumhara haq tha.</b><i>Palto</i></span>
+        <span class="face back">Tumne jo kaha, maine maana. Wo tumhara faisla tha, aur aaj bhi hai.</span>
+      </span></button>
+    </div>
+  </section>
+
+  <div class="ribbon later" aria-hidden="true"><div class="track">
+    <span>Maafi</span><span>Sorry</span><span>माफ़ी</span><span>معذرت</span><span>Maazrat</span><span>Kshama</span>
+    <span>Maafi</span><span>Sorry</span><span>माफ़ी</span><span>معذرت</span><span>Maazrat</span><span>Kshama</span>
+  </div></div>
+
+  <section class="later">
+    <p class="eyebrow">Ek chhota sa surprise</p>
+    <h2>Ek <em class="grad">chitthi</em>, tumhare naam.</h2>
+    <p class="hint">Lifafe par tap karke kholo.</p>
+    <div class="env-wrap">
+      <button class="env" id="env" type="button" aria-expanded="false" aria-label="Chitthi kholo">
+        <span class="back-p"></span>
+        <span class="letter">Ilma, lafzon se maafi poori nahi hoti. Isliye main bolne se pehle sochna seekhunga, aur sunna bhi. Tumhari izzat karta hoon, aur tumhe khone se darta hoon. Par ye dar tum par bojh nahi hai.</span>
+        <span class="pocket"></span>
+        <span class="flap"></span>
+        <svg class="seal" viewBox="0 0 32 29" aria-hidden="true"><path fill="#fff" d="M16 28C16 28 2 19 2 9.5A7 7 0 0 1 16 7a7 7 0 0 1 14 2.5C30 19 16 28 16 28Z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="later">
+    <p class="eyebrow">Raat ka aasman</p>
+    <h2>Taaron se bana <em class="grad">dil</em>.</h2>
+    <p class="hint">Ek-ek taare par tap karo. Awaaz chahiye to neeche se chalu karo.</p>
+    <div class="sky-card" id="skyCard">
+      <svg viewBox="0 0 300 260" role="group" aria-label="Aath taare jo dil ban sakte hain">
+        <path class="heart-fill" d="M150 70 L205 38 L262 82 L236 148 L150 222 L64 148 L38 82 L95 38Z"/>
+        <g id="dust" aria-hidden="true"></g><g id="links" aria-hidden="true"></g><g id="stars"></g>
+      </svg>
+      <p class="sky-msg" id="skyMsg">Aasman ne dil bana liya. Ye tumhare liye hai, koi jawab nahi chahiye.</p>
+      <div class="sky-foot">
+        <span id="skyCount" aria-live="polite">0 / 8 taare</span>
+        <span class="btns"><button class="mini" id="soundBtn" type="button" aria-pressed="false">Awaaz: band</button><button class="mini" id="skyReset" type="button">Dobara</button></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="later">
+    <p class="eyebrow">Ek aur surprise</p>
+    <h2>Zara <em class="grad">ragdo</em>.</h2>
+    <p class="hint">Ungli ya mouse se ragdo. Na karna ho to seedha dekh lo.</p>
+    <div class="scratch" id="scratch">
+      <p class="secret">Main apni galti chhoti nahi karunga. Main khud ko thoda aur behtar banaunga, taaki tumhe dobara ye na sehna pade.</p>
+      <canvas id="scratchCv" aria-hidden="true"></canvas>
+    </div>
+    <p style="margin-top: .9rem"><button class="mini" id="scratchShow" type="button">Seedha dikha do</button></p>
+  </section>
+
+  <section class="later">
+    <p class="eyebrow">Aage ke liye</p>
+    <h2>Ek <em class="grad">phool</em>, bina kisi shart ke.</h2>
+    <p>Ye page mera ek chhota sa kadam hai, aur isse zyada main kuch nahi maangta. Tumhari marzi ke bina main tumhe dobara pareshan nahi karunga. Aur agar kabhi baat hui, to main pehle sunna seekhunga.</p>
+    <p class="hint">Phool ko khilne do. Teen baar tap karo.</p>
+    <div class="bloom-wrap">
+      <svg class="bloom" id="bloom" data-stage="0" viewBox="0 0 200 230" aria-hidden="true">
+        <defs>
+          <radialGradient id="pg" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#ff2f7a"/><stop offset="1" stop-color="#ffa3c7"/></radialGradient>
+        </defs>
+        <path d="M100 100 C 96 150, 108 185, 100 228" stroke="#d1507f" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M102 175 C 130 160, 148 168, 156 182 C 134 190, 114 188, 102 175Z" fill="#b53a69"/>
+        <g>
+          <g transform="rotate(0 100 90)"><ellipse class="petal" cx="100" cy="48" rx="17" ry="38" fill="url(#pg)"/></g>
+          <g transform="rotate(60 100 90)"><ellipse class="petal" cx="100" cy="48" rx="17" ry="38" fill="url(#pg)"/></g>
+          <g transform="rotate(120 100 90)"><ellipse class="petal" cx="100" cy="48" rx="17" ry="38" fill="url(#pg)"/></g>
+          <g transform="rotate(180 100 90)"><ellipse class="petal" cx="100" cy="48" rx="17" ry="38" fill="url(#pg)"/></g>
+          <g transform="rotate(240 100 90)"><ellipse class="petal" cx="100" cy="48" rx="17" ry="38" fill="url(#pg)"/></g>
+          <g transform="rotate(300 100 90)"><ellipse class="petal" cx="100" cy="48" rx="17" ry="38" fill="url(#pg)"/></g>
+          <circle class="core" cx="100" cy="90" r="14" fill="#ffe3ee"/>
+        </g>
+      </svg>
+      <p class="gift-msg" id="giftMsg">Ye phool tumhare liye hai. Isse koi jawab nahi chahiye.</p>
+      <button class="btn" id="bloomBtn" type="button">Phool khilao</button>
+    </div>
+  </section>
+
+  <section class="later" id="songSec" hidden>
+    <p class="eyebrow">Ek gaana</p>
+    <h2>Agar sunna chaho, <em class="grad">sunlo</em>.</h2>
+    <p class="hint">Ye apne aap nahi bajega. Tum chaho tab hi.</p>
+    <div class="player" id="player">
+      <button class="play" id="playBtn" type="button" aria-pressed="false" aria-label="Gaana chalao">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>
+      </button>
+      <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="seekwrap">
+        <input id="seek" type="range" min="0" max="100" value="0" step="1" aria-label="Gaane mein kahan tak">
+        <span id="songTime">0:00 / 0:00</span>
+      </div>
+    </div>
+    <audio id="song" preload="metadata" src="song.mp3"></audio>
+  </section>
+
+  <section class="later" id="jawab">
+    <p class="eyebrow">Tumhari baari</p>
+    <h2>Tum jo bhi chuno, mujhe <em class="grad">manzoor</em> hai.</h2>
+    <p>Koi jawab sahi ya galat nahi hai. Jo tumhare dil mein hai, wahi chuno. Ye chunav mujhe bataya bhi nahi jayega.</p>
+    <div class="choices" role="group" aria-label="Tumhara jawab">
+      <button type="button" data-k="no" aria-pressed="false">Abhi nahi</button>
+      <button type="button" data-k="time" aria-pressed="false">Mujhe time chahiye</button>
+      <button type="button" data-k="talk" aria-pressed="false">Hum baat kar sakte hain</button>
+    </div>
+    <div class="bun-row">
+      <div class="bun" id="ansBun" data-mood="calm" role="img" aria-label="Chhota khargosh"></div>
+      <div class="reply" id="reply" aria-live="polite"><p>Jo sahi lage, wo chuno. Mujhe isme se kuch bhi manzoor hai.</p></div>
+    </div>
+  </section>
+
+  <section class="end later">
+    <svg class="big-heart" viewBox="0 0 32 29" aria-hidden="true"><path fill="url(#hg)" d="M16 28C16 28 2 19 2 9.5A7 7 0 0 1 16 7a7 7 0 0 1 14 2.5C30 19 16 28 16 28Z"/></svg>
+    <div class="snail-track" aria-hidden="true">
+      <svg class="snail" viewBox="0 0 120 76"><g class="sn">
+        <path d="M10 66 Q10 56 30 56 L92 56 Q112 56 112 66 Q112 72 100 72 L22 72 Q10 72 10 66Z" fill="#ffc2da"/>
+        <path d="M98 58 Q110 48 107 33" stroke="#ffc2da" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <circle cx="107" cy="30" r="6" fill="#ffc2da"/><circle cx="108" cy="29" r="2.2" fill="#2a0d1b"/>
+        <circle cx="52" cy="40" r="26" fill="#ff4f93"/>
+        <circle cx="52" cy="40" r="17" fill="none" stroke="#ffa3c7" stroke-width="3"/>
+        <path d="M52 49 C45 42 45 35 52 38 C59 35 59 42 52 49Z" fill="#fff"/>
+      </g></svg>
+    </div>
+    <p class="hint">Main bhi dheere chalunga, jitna time chahiye.</p>
+    <p>Ye padhne ke liye shukriya. Is par koi reply zaroori nahi, aur koi deadline bhi nahi.</p>
+    <p class="sign grad">Apna khayal rakhna, Ilma.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* Sky: ambient petals, tap bursts, and a light sparkle trail. */
+  var c = $('#sky'), ctx = c.getContext('2d');
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var cols = ['#ff4f93', '#ff7fb1', '#ffa3c7', '#e32a79', '#ffd1e3'];
+  var amb = [], fx = [];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function petal(init) {
+    return { x: rnd(0, W), y: init ? rnd(0, H) : rnd(-40, -10), vx: rnd(-.3, .35), vy: rnd(.35, 1), rot: rnd(0, 6.28), vr: rnd(-.03, .03), s: rnd(4, 9), a: rnd(.25, .65), col: cols[(Math.random() * cols.length) | 0], t: 'p', ph: rnd(0, 6.28) };
+  }
+  function size() {
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(34, Math.max(14, W / 14)));
+    amb = [];
+    for (var i = 0; i < n; i++) amb.push(petal(true));
+  }
+  function burst(x, y, n, kind) {
+    if (reduce) return;
+    for (var i = 0; i < n && fx.length < 220; i++) {
+      var ang = rnd(0, 6.28), sp = rnd(1.5, 6);
+      fx.push({ x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 2, rot: rnd(0, 6.28), vr: rnd(-.15, .15), s: rnd(5, 11), a: 1, col: cols[(Math.random() * cols.length) | 0], t: kind === 'mix' ? (Math.random() < .5 ? 'h' : 'p') : kind, life: 0, max: rnd(55, 100), g: .09 });
+    }
+  }
+  function heartPath(s) {
+    ctx.beginPath();
+    ctx.moveTo(0, s * .35);
+    ctx.bezierCurveTo(-s, -s * .35, -s * .6, -s, 0, -s * .45);
+    ctx.bezierCurveTo(s * .6, -s, s, -s * .35, 0, s * .35);
+    ctx.closePath();
+  }
+  function drawP(p) {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = Math.max(0, p.a);
+    ctx.fillStyle = p.col;
+    if (p.t === 'h') { heartPath(p.s); ctx.fill(); }
+    else if (p.t === 's') { ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.2832); ctx.fill(); }
+    else { ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .5, 0, 0, 6.2832); ctx.fill(); }
+    ctx.restore();
+  }
+  function frame() {
+    if (document.hidden) { requestAnimationFrame(frame); return; }
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < amb.length; i++) {
+      var p = amb[i];
+      if (!reduce) {
+        p.ph += .02; p.x += p.vx + Math.sin(p.ph) * .4; p.y += p.vy; p.rot += p.vr;
+        if (p.y > H + 20) { amb[i] = petal(false); p = amb[i]; }
+        if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+      }
+      drawP(p);
+    }
+    for (var j = fx.length - 1; j >= 0; j--) {
+      var f = fx[j];
+      f.life++; f.vy += f.g; f.vx *= .985; f.x += f.vx; f.y += f.vy; f.rot += f.vr;
+      f.a = 1 - f.life / f.max;
+      if (f.life >= f.max) { fx.splice(j, 1); continue; }
+      drawP(f);
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); frame();
+  window.addEventListener('resize', function () {
+    if (window.innerWidth !== W) { size(); if (reduce) frame(); return; }
+    /* Only the height changed (phone toolbar): resize the canvas without reshuffling the petals */
+    H = window.innerHeight; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  });
+
+  if (!reduce) {
+    var last = 0;
+    window.addEventListener('pointermove', function (e) {
+      var now = Date.now();
+      if (now - last < 45 || fx.length > 200) return;
+      last = now;
+      fx.push({ x: e.clientX, y: e.clientY, vx: rnd(-.4, .4), vy: rnd(-.5, .2), rot: 0, vr: 0, s: rnd(1.5, 3.2), a: 1, col: '#ffa3c7', t: 's', life: 0, max: 36, g: .01 });
+    }, { passive: true });
+    window.addEventListener('click', function (e) { burst(e.clientX, e.clientY, 10, 'mix'); });
+  }
+
+  /* Progress bar */
+  var bar = $('#bar');
+  function prog() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+  }
+  window.addEventListener('scroll', prog, { passive: true }); prog();
+
+  /* Reveal on scroll */
+  var later = document.querySelectorAll('.later');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    later.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.9) el.classList.add('seen'); else io.observe(el);
+    });
+  } else later.forEach(function (el) { el.classList.add('seen'); });
+
+  /* Typewriter */
+  var lead = $('#lead');
+  if (!reduce) {
+    var full = lead.getAttribute('data-text'), i = 0;
+    lead.setAttribute('aria-label', full);
+    lead.textContent = '';
+    var caret = document.createElement('span'); caret.className = 'caret';
+    var txt = document.createElement('span'); txt.setAttribute('aria-hidden', 'true');
+    lead.appendChild(txt); lead.appendChild(caret);
+    setTimeout(function tick() {
+      txt.textContent = full.slice(0, ++i);
+      if (i < full.length) setTimeout(tick, 32); else setTimeout(function () { caret.remove(); }, 1500);
+    }, 900);
+  }
+
+  /* Flip cards */
+  document.querySelectorAll('.card').forEach(function (b) {
+    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
+  });
+
+  /* Envelope */
+  var env = $('#env');
+  env.addEventListener('click', function () {
+    var open = env.classList.toggle('open');
+    env.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { var r = env.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .4, 14, 'h'); }
+  });
+
+  /* Bloom */
+  var stage = 0, bl = $('#bloom'), bb = $('#bloomBtn'), gm = $('#giftMsg');
+  var labels = ['Phool khilao', 'Thoda aur', 'Bas ek aur baar', 'Dobara se'];
+  bb.addEventListener('click', function () {
+    stage = stage >= 3 ? 0 : stage + 1;
+    bl.setAttribute('data-stage', stage);
+    bb.textContent = labels[stage];
+    gm.classList.toggle('on', stage === 3);
+    if (stage === 3) { var r = bl.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .4, 34, 'p'); }
+  });
+
+  /* Answers */
+  var replies = {
+    no: 'Theek hai. Ye tumhara haq hai. Main tumhe dobara pareshan nahi karunga. Apna khayal rakhna.',
+    time: 'Jitna chahiye, lo. Koi jaldi nahi, koi deadline nahi. Jab dil kare, tab.',
+    talk: 'Shukriya. Main sunne aaunga, apni safai dene nahi. Jab tum kaho, jahan tum kaho.'
+  };
+  var box = $('#reply'), btns = document.querySelectorAll('.choices button');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      box.classList.remove('swap');
+      box.querySelector('p').textContent = replies[b.dataset.k];
+      void box.offsetWidth;
+      box.classList.add('swap');
+      var r = b.getBoundingClientRect();
+      if (b.dataset.k === 'talk') burst(r.left + r.width / 2, r.top, 22, 'h');
+      else if (b.dataset.k === 'time') burst(r.left + r.width / 2, r.top, 12, 'p');
+    });
+  });
+
+  /* Cartoon bunny: one drawing reused, mood set through data-mood */
+  var bunSvg = '<svg viewBox="0 0 200 222" aria-hidden="true"><g class="whole">' +
+    '<g transform="rotate(-10 78 80)"><g class="ear ear-l"><ellipse cx="78" cy="38" rx="15" ry="38" fill="#fff0f6" stroke="#ffc2da" stroke-width="2"/><ellipse cx="78" cy="42" rx="7" ry="25" fill="#ffa3c7"/></g></g>' +
+    '<g transform="rotate(10 122 80)"><g class="ear ear-r"><ellipse cx="122" cy="38" rx="15" ry="38" fill="#fff0f6" stroke="#ffc2da" stroke-width="2"/><ellipse cx="122" cy="42" rx="7" ry="25" fill="#ffa3c7"/></g></g>' +
+    '<ellipse cx="100" cy="180" rx="46" ry="40" fill="#fff0f6" stroke="#ffc2da" stroke-width="2"/>' +
+    '<ellipse cx="100" cy="108" rx="54" ry="46" fill="#fff0f6" stroke="#ffc2da" stroke-width="2"/>' +
+    '<g class="sign"><rect x="56" y="158" width="88" height="46" rx="8" fill="#ff4f93" stroke="#fff" stroke-width="2.5"/><text x="100" y="189" text-anchor="middle" font-family="Bodoni Moda, Georgia, serif" font-style="italic" font-size="24" fill="#fff">Sorry</text></g>' +
+    '<ellipse cx="56" cy="176" rx="10" ry="18" fill="#fff0f6" stroke="#ffc2da" stroke-width="2"/>' +
+    '<g class="arm-r"><ellipse cx="144" cy="176" rx="10" ry="18" fill="#fff0f6" stroke="#ffc2da" stroke-width="2"/></g>' +
+    '<circle cx="66" cy="124" r="8" fill="#ff9ec4" opacity=".55"/><circle cx="134" cy="124" r="8" fill="#ff9ec4" opacity=".55"/>' +
+    '<g class="eyes"><ellipse cx="78" cy="108" rx="6" ry="8" fill="#2a0d1b"/><ellipse cx="122" cy="108" rx="6" ry="8" fill="#2a0d1b"/><circle cx="80" cy="105" r="2" fill="#fff"/><circle cx="124" cy="105" r="2" fill="#fff"/></g>' +
+    '<g class="eyes-happy" fill="none" stroke="#2a0d1b" stroke-width="3.5" stroke-linecap="round"><path d="M70 112 Q78 101 86 112"/><path d="M114 112 Q122 101 130 112"/></g>' +
+    '<g class="brows" stroke="#5a2a40" stroke-width="3" stroke-linecap="round"><path d="M67 98 L88 92"/><path d="M133 98 L112 92"/></g>' +
+    '<ellipse cx="100" cy="120" rx="5" ry="3.5" fill="#ff4f93"/>' +
+    '<g fill="none" stroke="#5a2a40" stroke-width="3" stroke-linecap="round"><path class="mouth-calm" d="M92 128 Q100 135 108 128"/><path class="mouth-sad" d="M91 136 Q100 125 109 136"/><path class="mouth-smile" d="M88 126 Q100 144 112 126"/></g>' +
+    '<g class="tears" fill="#bfe6ff"><ellipse class="tear" cx="72" cy="122" rx="3.5" ry="5"/><ellipse class="tear t2" cx="128" cy="122" rx="3.5" ry="5"/></g>' +
+    '<g class="hearts" fill="#ff4f93"><g transform="translate(34 44)"><path class="hp" d="M0 8 C-10 -2 -8 -11 0 -6 C8 -11 10 -2 0 8Z"/></g><g transform="translate(168 36)"><path class="hp hp2" d="M0 8 C-10 -2 -8 -11 0 -6 C8 -11 10 -2 0 8Z"/></g></g>' +
+    '</g></svg>';
+  document.querySelectorAll('.bun').forEach(function (el) { el.innerHTML = bunSvg; });
+  function hop(el) {
+    el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
+    setTimeout(function () { el.classList.remove('hop'); }, 750);
+  }
+
+  var heroBun = $('#heroBun'), heroBubble = $('#heroBubble'), li = 0;
+  var lines = ['Sorry, Ilma.', 'Main apni galti maanta hoon.', 'Koi jawab zaroori nahi.', 'Bas itna kehna tha.'];
+  heroBun.addEventListener('click', function () {
+    li = (li + 1) % lines.length;
+    heroBubble.textContent = lines[li];
+    heroBun.setAttribute('data-mood', li === 3 ? 'calm' : 'sorry');
+    hop(heroBun);
+  });
+
+  var ansBun = $('#ansBun');
+  var moodMap = { no: 'wave', time: 'calm', talk: 'happy' };
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      ansBun.setAttribute('data-mood', moodMap[b.dataset.k]);
+      if (b.dataset.k !== 'no') hop(ansBun);
+    });
+  });
+
+  /* Soft pink glow that follows a mouse */
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    var sp = document.createElement('div');
+    sp.className = 'spot'; sp.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(sp, document.body.firstChild);
+    window.addEventListener('pointermove', function (e) { sp.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0)'; }, { passive: true });
+  }
+
+  /* Star heart: tap the eight stars; neighbours join up; sound is off until asked */
+  var NS = 'http://www.w3.org/2000/svg';
+  var pts = [[150,70],[205,38],[262,82],[236,148],[150,222],[64,148],[38,82],[95,38]];
+  var linksG = $('#links'), starsG = $('#stars'), dustG = $('#dust');
+  var skyCard = $('#skyCard'), skyCount = $('#skyCount');
+  var lit = [], litN = 0, linkEls = [], starEls = [];
+  for (var d = 0; d < 16; d++) {
+    var dc = document.createElementNS(NS, 'circle');
+    dc.setAttribute('class', 'dust-c');
+    dc.setAttribute('cx', rnd(8, 292).toFixed(1)); dc.setAttribute('cy', rnd(8, 252).toFixed(1)); dc.setAttribute('r', rnd(.8, 1.7).toFixed(2));
+    dc.style.animationDelay = rnd(0, 3).toFixed(2) + 's';
+    dustG.appendChild(dc);
+  }
+  pts.forEach(function (p, i) {
+    var q = pts[(i + 1) % pts.length], ln = document.createElementNS(NS, 'line');
+    ln.setAttribute('class', 'link'); ln.setAttribute('pathLength', '1');
+    ln.setAttribute('x1', p[0]); ln.setAttribute('y1', p[1]); ln.setAttribute('x2', q[0]); ln.setAttribute('y2', q[1]);
+    linksG.appendChild(ln); linkEls.push(ln);
+  });
+
+  var snd = false, ac = null, soundBtn = $('#soundBtn');
+  var notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
+  function chime(i) {
+    if (!snd || !ac) return;
+    var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = 'sine'; o.frequency.value = notes[i % notes.length];
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 1.3);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 1.4);
+  }
+  soundBtn.addEventListener('click', function () {
+    snd = !snd;
+    if (snd && !ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (err) { snd = false; } }
+    if (ac && ac.state === 'suspended') ac.resume();
+    soundBtn.setAttribute('aria-pressed', snd ? 'true' : 'false');
+    soundBtn.textContent = snd ? 'Awaaz: chalu' : 'Awaaz: band';
+    if (snd) chime(0);
+  });
+
+  function light(i) {
+    if (lit[i]) return;
+    lit[i] = true; litN++;
+    starEls[i].classList.add('lit');
+    for (var k = 0; k < pts.length; k++) if (lit[k] && lit[(k + 1) % pts.length]) linkEls[k].classList.add('on');
+    skyCount.textContent = litN + ' / 8 taare';
+    chime(i);
+    var r = starEls[i].getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 6, 'h');
+    if (litN === pts.length) {
+      skyCard.classList.add('done');
+      for (var j = 0; j < pts.length; j++) (function (j) { setTimeout(function () { chime(j); }, 150 + j * 120); })(j);
+      var cr = skyCard.getBoundingClientRect();
+      burst(cr.left + cr.width / 2, cr.top + cr.height * .45, 36, 'h');
+    }
+  }
+  pts.forEach(function (p, i) {
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'star'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', 'Tara ' + (i + 1));
+    g.innerHTML = '<circle class="halo" cx="' + p[0] + '" cy="' + p[1] + '" r="16"/><circle class="core" cx="' + p[0] + '" cy="' + p[1] + '" r="5"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="22" fill="transparent"/>';
+    g.addEventListener('click', function () { light(i); });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); light(i); } });
+    starsG.appendChild(g); starEls.push(g);
+  });
+  $('#skyReset').addEventListener('click', function () {
+    lit = []; litN = 0; skyCount.textContent = '0 / 8 taare'; skyCard.classList.remove('done');
+    starEls.forEach(function (s) { s.classList.remove('lit'); });
+    linkEls.forEach(function (l) { l.classList.remove('on'); });
+  });
+
+  /* Scratch card */
+  var sc = $('#scratch'), scv = $('#scratchCv'), sctx = scv.getContext('2d');
+  var scDone = false, scDown = false, lx = null, ly = null, scMoves = 0;
+  function scInit() {
+    if (scDone) return;
+    var r = sc.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    scv.width = w * dpr; scv.height = h * dpr;
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sctx.globalCompositeOperation = 'source-over';
+    var g = sctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#ff7fb1'); g.addColorStop(.5, '#ff4f93'); g.addColorStop(1, '#c2185b');
+    sctx.fillStyle = g; sctx.fillRect(0, 0, w, h);
+    for (var n = 0; n < 46; n++) { sctx.fillStyle = 'rgba(255,255,255,' + rnd(.12, .35).toFixed(2) + ')'; sctx.beginPath(); sctx.arc(rnd(0, w), rnd(0, h), rnd(.8, 2.4), 0, 6.2832); sctx.fill(); }
+    sctx.fillStyle = 'rgba(255,255,255,.95)'; sctx.textAlign = 'center';
+    sctx.font = 'italic 500 24px "Bodoni Moda", Georgia, serif';
+    sctx.fillText('Yahan ragdo', w / 2, h / 2 + 8);
+  }
+  function scReveal() {
+    if (scDone) return;
+    scDone = true; sc.classList.add('done');
+    var r = sc.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 26, 'mix');
+  }
+  function scCheck() {
+    var data = sctx.getImageData(0, 0, scv.width, scv.height).data, clear = 0, total = 0;
+    for (var i = 3; i < data.length; i += 64) { total++; if (data[i] === 0) clear++; }
+    if (total && clear / total > .45) scReveal();
+  }
+  function scErase(e) {
+    if (scDone) return;
+    var r = scv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    sctx.globalCompositeOperation = 'destination-out';
+    sctx.lineWidth = 42; sctx.lineCap = 'round'; sctx.lineJoin = 'round';
+    sctx.beginPath(); sctx.moveTo(lx === null ? x : lx, ly === null ? y : ly); sctx.lineTo(x + .01, y); sctx.stroke();
+    lx = x; ly = y;
+    if (++scMoves % 8 === 0) scCheck();
+  }
+  scv.addEventListener('pointerdown', function (e) { scDown = true; lx = null; ly = null; try { scv.setPointerCapture(e.pointerId); } catch (err) {} scErase(e); });
+  scv.addEventListener('pointermove', function (e) { if (scDown) scErase(e); });
+  ['pointerup', 'pointercancel'].forEach(function (ev) { scv.addEventListener(ev, function () { scDown = false; if (!scDone) scCheck(); }); });
+  $('#scratchShow').addEventListener('click', scReveal);
+  scInit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scInit);
+  var scW = sc.getBoundingClientRect().width;
+  window.addEventListener('resize', function () {
+    var w = sc.getBoundingClientRect().width;
+    if (Math.abs(w - scW) > 1) { scW = w; scInit(); }
+  });
+
+  /* Song: the section stays hidden until song.mp3 actually loads */
+  var song = $('#song'), songSec = $('#songSec'), playBtn = $('#playBtn'), seek = $('#seek'), songTime = $('#songTime'), player = $('#player');
+  function fmt(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function tick() {
+    seek.value = Math.floor(song.currentTime);
+    songTime.textContent = fmt(song.currentTime) + ' / ' + fmt(song.duration);
+  }
+  song.addEventListener('loadedmetadata', function () {
+    seek.max = Math.max(1, Math.floor(song.duration));
+    songSec.hidden = false; songSec.classList.add('seen');
+    tick();
+  });
+  playBtn.addEventListener('click', function () {
+    if (song.paused) { var pr = song.play(); if (pr && pr.catch) pr.catch(function () {}); } else song.pause();
+  });
+  function setPlaying(on) {
+    playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    playBtn.setAttribute('aria-label', on ? 'Gaana roko' : 'Gaana chalao');
+    player.classList.toggle('playing', on);
+  }
+  song.addEventListener('play', function () { setPlaying(true); });
+  song.addEventListener('pause', function () { setPlaying(false); });
+  song.addEventListener('ended', function () { setPlaying(false); });
+  song.addEventListener('timeupdate', tick);
+  seek.addEventListener('input', function () { song.currentTime = Number(seek.value); });
+
+  /* Hidden one: five taps on the heart */
+  var taps = 0, toast = $('#toast'), tt;
+  $('#egg').addEventListener('click', function (e) {
+    taps++;
+    if (taps === 5) {
+      taps = 0;
+      toast.textContent = 'Tumne ruk ke dekha, shukriya.';
+      toast.classList.add('on');
+      var r = e.currentTarget.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, 40, 'h');
+      clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 3600);
+    }
+  });
+})();
+</script>
+
+</body></html>
